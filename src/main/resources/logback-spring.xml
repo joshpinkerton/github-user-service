@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Reuse Spring Boot's colour converters and sensible framework log levels. -->
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <!-- Console-only, container-friendly. The [%X{requestId}] segment carries the
+         per-request correlation id set by RequestCorrelationFilter. -->
+    <property name="CONSOLE_LOG_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %clr(%-5level) [%clr(%X{requestId:-}){faint}] %clr(%logger{36}){cyan} - %msg%n"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+    <!-- Our own package is chattier under the 'dev' profile, quieter otherwise. -->
+    <springProfile name="dev">
+        <logger name="com.pinkerton.githubuserservice" level="DEBUG"/>
+    </springProfile>
+    <springProfile name="!dev">
+        <logger name="com.pinkerton.githubuserservice" level="INFO"/>
+    </springProfile>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+</configuration>

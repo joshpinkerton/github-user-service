@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: github-user-service
+
+# GitHub integration settings (bound to GitHubProperties).
+github:
+  base-url: https://api.github.com
+  # Optional token to raise the rate limit from 60 to 5000 req/hour.
+  # Set the GITHUB_TOKEN environment variable to enable it; blank means anonymous.
+  token: ${GITHUB_TOKEN:}
+  connect-timeout: 3s
+  read-timeout: 5s
+  repos-per-page: 100
+  # Safety cap on repo pages fetched per lookup (100/page → up to 1000 repos).
+  repos-max-pages: 10
+  cache:
+    ttl: 10m
+    max-size: 1000
+
+# Expose only health and info; avoid leaking internals.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
